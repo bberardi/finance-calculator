@@ -408,6 +408,20 @@ the decision is explicit and these aren't re-proposed without new justification.
   balance (`Loan.CurrentAmount` / `Investment.CurrentValue`) to keep the
   today-anchor tied to reality. **Not currently planned support.** The underlying
   `CurrentValue` drift is tracked directly as bugs #110 and #125.
+- **Lump-sum vs. dollar-cost-averaging comparator** — a side-by-side of deploying a
+  windfall all at once vs. spreading it across N months. A legitimate "how should I
+  deploy this?" question, but the optimizer's one-time mode (Phase 8.2) already ranks
+  a lump applied now, and Phase 17.4's combined recurring + one-time budget covers the
+  staged case, so a dedicated comparator is a narrow, largely academic add.
+  **Not separately scheduled**; revisit only if the one-time optimizer proves
+  insufficient in practice.
+- **Additional inverse "solve-for" tools (required return, time-to-goal)** — the
+  Phase 16.5 goal-contribution solver already inverts the forecast engine for one
+  unknown (the monthly contribution/payment that reaches $X by date Y); the same
+  bisection could instead solve for the required return rate, or the date a goal is
+  met under the current plan. **Not scheduled as separate items** — recorded as
+  alternate solve-for targets to fold into 16.5, so one solver isn't fragmented into
+  three roadmap rows.
 
 ---
 
